@@ -2,6 +2,18 @@
 
 ![Главное меню Новой Эры в Chromium](docs/screenshots/start.webp)
 
+<details>
+<summary>Другие игровые экраны</summary>
+
+![Выбор режима: бот или друг](docs/screenshots/02-mode-selection.webp)
+
+![Локальная партия вдвоём](docs/screenshots/03-local-multiplayer.webp)
+
+![Партия с ботом на сложном уровне](docs/screenshots/04-hard-bot-game.webp)
+
+</details>
+
+
 ## Краткое описание
 
 Учебная браузерная игра в крестики-нолики для одного или двух игроков.
