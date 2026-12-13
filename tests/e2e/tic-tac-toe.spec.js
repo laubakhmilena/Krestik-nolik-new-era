@@ -15,7 +15,7 @@ async function openFriendGame(page) {
   await expect(page.locator("#friendGameScreen")).toBeVisible();
 }
 
-test("loads the start screen", async ({ page }) => {
+test("открывает стартовый экран", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle(/Крестики|Tic-Tac-Toe/i);
   await expect(page.locator("#startScreen")).toBeVisible();
@@ -23,14 +23,14 @@ test("loads the start screen", async ({ page }) => {
   await expect(page.locator("#startBtn")).toBeEnabled();
 });
 
-test("opens the main menu", async ({ page }) => {
+test("открывает выбор режима", async ({ page }) => {
   await openMainMenu(page);
   await expect(page.locator("#menuTitle")).toContainText(/Выберите режим|Choose Game Mode/i);
   await expect(page.locator("#friendModeBtn")).toBeEnabled();
   await expect(page.locator("#botModeBtn")).toBeEnabled();
 });
 
-test("starts friend mode and alternates turns without overwriting a cell", async ({ page }) => {
+test("чередует ходы игроков и блокирует занятую клетку", async ({ page }) => {
   await openFriendGame(page);
   const cells = page.locator("#board .cell");
   await expect(cells).toHaveCount(9);
@@ -41,7 +41,7 @@ test("starts friend mode and alternates turns without overwriting a cell", async
   await expect(cells.nth(1)).toHaveAttribute("data-symbol", "O");
 });
 
-test("registers a win, blocks the board and restarts the round", async ({ page }) => {
+test("засчитывает победу и очищает поле для нового раунда", async ({ page }) => {
   await openFriendGame(page);
   const cells = page.locator("#board .cell");
   for (const move of [0, 3, 1, 4, 2]) await cells.nth(move).click();
@@ -54,7 +54,7 @@ test("registers a win, blocks the board and restarts the round", async ({ page }
   await expect(page.locator("#scoreX")).toHaveText("1");
 });
 
-test("resets the match score", async ({ page }) => {
+test("сбрасывает счёт матча", async ({ page }) => {
   await openFriendGame(page);
   const cells = page.locator("#board .cell");
   for (const move of [0, 3, 1, 4, 2]) await cells.nth(move).click();
@@ -64,7 +64,7 @@ test("resets the match score", async ({ page }) => {
   await expect(page.locator("#scoreDraws")).toHaveText("0");
 });
 
-test("persists a selected theme and ignores corrupted saved state", async ({ page }) => {
+test("открывается с повреждённым сохранением и запоминает тему", async ({ page }) => {
   await page.goto("/");
   await page.evaluate(() => localStorage.setItem("ticTacToeState", "not-json"));
   await page.reload();
@@ -76,7 +76,7 @@ test("persists a selected theme and ignores corrupted saved state", async ({ pag
   await expect(page.locator("body")).toHaveAttribute("data-theme", "classic-xo");
 });
 
-test("opens and cancels exit confirmation", async ({ page }) => {
+test("отменяет выход и возвращает к партии", async ({ page }) => {
   await openFriendGame(page);
   await page.locator("#board .cell").nth(0).click();
   await page.locator("#backToMenuBtn").click();
@@ -86,7 +86,7 @@ test("opens and cancels exit confirmation", async ({ page }) => {
   await expect(page.locator("#friendGameScreen")).toBeVisible();
 });
 
-test("opens bot difficulty selection", async ({ page }) => {
+test("показывает три уровня сложности бота", async ({ page }) => {
   await openMainMenu(page);
   await page.locator("#botModeBtn").click();
   await expect(page.locator("#botDifficultyScreen")).toBeVisible();
